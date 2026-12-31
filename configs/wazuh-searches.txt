@@ -1,0 +1,10 @@
+Brute force (Windows):  rule.groups: authentication_failed or rule.groups: authentication_failures
+Brute force (Parrot):   rule.id: (5710 or 5712)
+Normal login:           rule.id: 5715
+Accounts and admin:     rule.id: (60109 or 60154 or 5902 or 5402)
+File integrity:         rule.groups: syscheck_file
+Malware (Windows):      rule.id: (62123 or 62124)
+Malware (Parrot):       rule.id: 554
+Log cleared:            data.win.system.eventID: 1102
+Agent stopped/started:  rule.id: (506 or 503)
+Server agent list:      sudo /var/ossec/bin/agent_control -l

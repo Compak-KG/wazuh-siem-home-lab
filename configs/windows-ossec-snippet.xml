@@ -1,0 +1,10 @@
+<!-- Windows: C:\Program Files (x86)\ossec-agent\ossec.conf -->
+
+<!-- Place inside <syscheck> -->
+<directories realtime="yes" check_all="yes" report_changes="yes">C:\LabFIM</directories>
+
+<!-- Place inside <ossec_config> -->
+<localfile>
+  <location>Microsoft-Windows-Windows Defender/Operational</location>
+  <log_format>eventchannel</log_format>
+</localfile>
