@@ -17,13 +17,13 @@ All tests were run only on my own lab machines.
 
 | Test | Rule ID | Level | Verdict | Screenshot |
 | --- | --- | --- | --- | --- |
-| Brute force (Windows) | 60122, 60204 (to confirm) | 5, 10 | True positive | [view](screenshots/s1-windows-bruteforce.png) |
+| Brute force (Windows) | 60122, 60204 | 5, 10 | True positive | [view](screenshots/s1-windows-bruteforce.png) |
 | SSH brute force (Parrot) | 5710, 5712 | 5, 10 | True positive | [view](screenshots/s1-parrot-bruteforce.png) |
 | Lynis audit message (Parrot) | 2501 | 5 | False positive | [view](screenshots/s1-parrot-false-positive.png) |
 | Slow password guesses (Parrot) | 5710 only | 5 | False negative | [view](screenshots/s1-parrot-slow-attempts.png) |
 | Normal login (Parrot) | 5715 | 3 | True negative | [view](screenshots/s1-parrot-normal-login.png) |
 | New admin account (Windows) | 60154 | 12 | True positive | [view](screenshots/s2-windows-admin.png) |
-| New admin account (Parrot) | not captured | 5 | True positive | [view](screenshots/s2-parrot-sudo.png) |
+| New admin account (Parrot) | 5902, 2947 | 8, 5 | True positive | [view](screenshots/s2-parrot-sudo.png) |
 | File integrity (Windows) | 554, 550, 553 | 5, 7, 7 | True positive | [view](screenshots/s3-windows-fim.png) |
 | File integrity (Parrot) | 554, 550, 553 | 5, 7, 7 | True positive | [view](screenshots/s3-parrot-fim.png) |
 | Malware test file (Windows) | 62123, 62124 | 12, 3 | True positive | [view](screenshots/s4-windows-defender.png) |
@@ -44,7 +44,7 @@ All tests were run only on my own lab machines.
 ### 2. New accounts and admin rights
 
 - **What I did:** created a test account and gave it admin rights on both machines.
-- **What Wazuh showed:** Windows 60154, Administrators group changed (level 12). Parrot, user added to group sudo (level 5). MITRE ATT&CK T1136.001 and T1098.
+- **What Wazuh showed:** Windows 60154, Administrators group changed (level 12). Parrot 5902, new user added (level 8), and 2947, user added to group sudo (level 5). MITRE ATT&CK T1136.001 and T1098.
 - **Verdict:** true positive on both.
 - **In plain English:** a new account was created and given full control.
 - **Recommendation:** investigate unapproved admin changes and raise the Parrot alert level.
